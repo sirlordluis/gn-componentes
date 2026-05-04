@@ -1,0 +1,44 @@
+<main>
+  <div class="grid">
+
+    <div class="item">
+      <span class="chip">Activo</span>
+      <app-input-filled
+        label="{Etiqueta}"
+        placeholder="Texto de posición"
+        [formControl]="controlActivo"
+      />
+    </div>
+
+
+    <div class="item">
+      <span class="chip">Solo lectura</span>
+      <app-input-filled
+        label="{Etiqueta}"
+        [readonly]="true"
+        [formControl]="controlSololectura"
+      />
+    </div>
+
+    <div class="item">
+      <span class="chip">Deshabilitado</span>
+      <app-input-filled
+        label="{Etiqueta}"
+        [formControl]="controlDeshabilitado"
+      />
+    </div>
+
+    <div class="item">
+      <span class="chip chip--error">Validación</span>
+      <app-input-filled
+        label="{Etiqueta}"
+        placeholder="Texto de posición"
+        [formControl]="controlValidacion"
+        [hasError]="true"
+        errorMessage="Este campo es obligatorio."
+        [showHelperText]="true"
+      />
+    </div>
+
+  </div>
+</main>

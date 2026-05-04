@@ -1,0 +1,56 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* ============================================================
+   Design Tokens — inputFilledFull_v2 (Conciliador Contable)
+   Source: Figma node 2342:66512
+   ============================================================ */
+:root {
+  /* --- Marca / Primarios --- */
+  --color-blanco: #ffffff;
+  --color-marfil: #fff8e2;
+  --color-azul-gnp: #002e71;
+  --color-naranja-gnp: #ff6b0b;
+
+  /* --- Marca / Tintas --- */
+  --color-azul-gnp-400: #5588de;
+  --color-azul-gnp-50: #eaf0fb;
+
+  /* --- Funcional / Textos --- */
+  --color-texto-body: #0c2040;
+  --color-texto-sistema-1: #33486c;
+  --color-texto-sistema-2: #567099;
+  --color-texto-inactivo: #acb4c0;
+  --color-texto-error: #611616;
+  --color-texto-enlaces: #ff6b0b;
+
+  /* --- Funcional / Fondos --- */
+  --color-fondo-disabled: #f6f9fd;
+
+  /* --- Funcional / Apoyos --- */
+  --color-error-dark: #bb2b2a;
+
+  /* --- Typography --- */
+  --font-family-base: 'Open Sans', sans-serif;
+
+  /* Label / Caption SemiBold */
+  --font-size-caption: 12px;
+  --font-weight-semibold: 600;
+  --line-height-caption: 16px;
+  --letter-spacing-caption: 0.4px; /* 3.33% of 12px */
+
+  /* Body / 1 Regular */
+  --font-size-body: 16px;
+  --font-weight-regular: 400;
+  --line-height-body: 24px;
+  --letter-spacing-body: 0.5px; /* 3.13% of 16px */
+
+  /* --- Spacing --- */
+  --input-padding-top: 4px;
+  --input-padding-bottom: 4px;
+  --input-padding-left: 16px;
+  --input-padding-right: 12px;
+  --input-gap: 16px;
+  --input-textos-gap: 8px;
+  --input-border-radius: 4px 4px 0 0;
+  --input-width: 343px;
+}

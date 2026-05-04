@@ -1,0 +1,238 @@
+/* ============================================================
+   InputFilledComponent styles
+   Figma: inputFilledFull_v2 — node 2342:66512
+   ============================================================ */
+
+/* ── Root wrapper ──────────────────────────────────────────── */
+.input-root {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: var(--input-width, 343px);
+}
+
+/* ── Datos frame ───────────────────────────────────────────── */
+.datos {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--input-gap, 16px);
+
+  /* Extra top padding creates room for the floating label */
+  padding: 20px var(--input-padding-right, 12px) var(--input-padding-bottom, 4px)
+    var(--input-padding-left, 16px);
+
+  background-color: var(--color-blanco, #ffffff);
+  border-radius: var(--input-border-radius, 4px 4px 0 0);
+
+  /* Bottom border only — activo (default) */
+  border: none;
+  border-bottom: 1px solid var(--color-azul-gnp-400, #5588de);
+
+  transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out;
+}
+
+/* — Hover state (encima) — */
+.datos--hover {
+  background-color: var(--color-marfil, #fff8e2);
+  border-bottom-color: var(--color-naranja-gnp, #ff6b0b);
+}
+
+/* — Focus state (foco) — */
+.datos--focus {
+  background-color: var(--color-blanco, #ffffff);
+  border-bottom: 2px solid var(--color-naranja-gnp, #ff6b0b);
+}
+
+/* — Error / validacion state — */
+.datos--error {
+  background-color: var(--color-blanco, #ffffff);
+  border-bottom-color: var(--color-error-dark, #bb2b2a);
+}
+
+/* — Disabled state (deshabilitado) — */
+.datos--disabled {
+  background-color: var(--color-fondo-disabled, #f6f9fd);
+  border-bottom-color: var(--color-fondo-disabled, #f6f9fd);
+  pointer-events: none;
+}
+
+/* — Readonly state (sololectura) — */
+.datos--readonly {
+  background-color: var(--color-blanco, #ffffff);
+  border-bottom-color: var(--color-azul-gnp-50, #eaf0fb);
+}
+
+/* ── Textos column ─────────────────────────────────────────── */
+.textos {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Floating label (etiqueta) ─────────────────────────────── */
+.etiqueta {
+  /*
+   * Default (non-floating) position: label sits at the level of the
+   * input text, acting as a visible placeholder.
+   */
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  cursor: text;
+
+  font-family: var(--font-family-base, 'Open Sans', sans-serif);
+  font-size: var(--font-size-body, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--line-height-body, 24px);
+  letter-spacing: var(--letter-spacing-body, 0.5px);
+  color: var(--color-texto-sistema-2, #567099);
+
+  transform-origin: left top;
+  transition: transform 200ms ease-in-out, font-size 200ms ease-in-out,
+    font-weight 200ms ease-in-out, color 200ms ease-in-out;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* — Label floated state — */
+.etiqueta--floating {
+  font-size: var(--font-size-caption, 12px);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--line-height-caption, 16px);
+  letter-spacing: var(--letter-spacing-caption, 0.4px);
+  color: var(--color-texto-sistema-2, #567099);
+  transform: translateY(-12px) scale(0.85);
+}
+
+/* — Label color overrides per state — */
+.datos--focus .etiqueta--floating {
+  color: var(--color-texto-enlaces, #ff6b0b);
+}
+
+.datos--error .etiqueta--floating,
+.datos--error .etiqueta {
+  color: var(--color-texto-error, #611616);
+}
+
+.datos--disabled .etiqueta {
+  color: var(--color-texto-inactivo, #acb4c0);
+}
+
+.datos--readonly .etiqueta {
+  color: var(--color-texto-inactivo, #acb4c0);
+}
+
+/* ── textos row (prefix + input + suffix) ──────────────────── */
+.textos-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--input-textos-gap, 8px);
+  align-self: stretch;
+
+  /* Push row below the floating label space */
+  margin-top: 16px;
+}
+
+/* ── Native input ──────────────────────────────────────────── */
+.input-native {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+
+  font-family: var(--font-family-base, 'Open Sans', sans-serif);
+  font-size: var(--font-size-body, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--line-height-body, 24px);
+  letter-spacing: var(--letter-spacing-body, 0.5px);
+  color: var(--color-texto-body, #0c2040);
+}
+
+.input-native::placeholder {
+  color: var(--color-texto-sistema-2, #567099);
+}
+
+.datos--readonly .input-native {
+  color: var(--color-texto-sistema-1, #33486c);
+  cursor: default;
+}
+
+.datos--disabled .input-native {
+  color: var(--color-texto-sistema-2, #567099);
+  cursor: not-allowed;
+}
+
+/* ── Prefix / Suffix ───────────────────────────────────────── */
+.prefijo,
+.sufijo {
+  font-family: var(--font-family-base, 'Open Sans', sans-serif);
+  font-size: var(--font-size-body, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--line-height-body, 24px);
+  letter-spacing: var(--letter-spacing-body, 0.5px);
+  color: var(--color-texto-sistema-2, #567099);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.prefijo {
+  flex-shrink: 0;
+}
+
+.sufijo {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+/* ── Ayuda frame ───────────────────────────────────────────── */
+.ayuda {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-self: stretch;
+  padding: 0 var(--input-padding-right, 12px) 0 var(--input-padding-left, 16px);
+  min-height: 16px;
+}
+
+.mensaje {
+  font-family: var(--font-family-base, 'Open Sans', sans-serif);
+  font-size: var(--font-size-caption, 12px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--line-height-caption, 16px);
+  letter-spacing: var(--letter-spacing-caption, 0.4px);
+  color: var(--color-texto-sistema-1, #33486c);
+  flex: 1;
+}
+
+.ayuda--error .mensaje {
+  color: var(--color-texto-error, #611616);
+}
+
+.contador {
+  font-family: var(--font-family-base, 'Open Sans', sans-serif);
+  font-size: var(--font-size-caption, 12px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--line-height-caption, 16px);
+  letter-spacing: var(--letter-spacing-caption, 0.4px);
+  color: var(--color-texto-sistema-2, #567099);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ayuda--error .contador {
+  color: var(--color-texto-error, #611616);
+}

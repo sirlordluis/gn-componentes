@@ -1,0 +1,71 @@
+<div class="input-root">
+  <!-- ─────────────── Datos frame ─────────────── -->
+  <div
+    class="datos"
+    [class.datos--hover]="isHovered() && !isDisabled() && !readonly()"
+    [class.datos--focus]="isFocused() || estado()"
+    [class.datos--disabled]="isDisabled()"
+    [class.datos--readonly]="readonly()"
+    [class.datos--error]="hasError()"
+  >
+    <!-- Textos column -->
+    <div class="textos">
+      <!-- Floating label / etiqueta -->
+      <label
+        class="etiqueta"
+        [class.etiqueta--floating]="isLabelFloating"
+        [for]="inputId"
+      >{{ label() }}</label>
+
+      <!-- textos row: prefix + input + suffix -->
+      <div class="textos-row">
+        @if (showPrefix()) {
+          <span class="prefijo" aria-hidden="true">{{ prefix() }}</span>
+        }
+
+        <input
+          class="input-native"
+          [id]="inputId"
+          [type]="type()"
+          [value]="value()"
+          [disabled]="isDisabled()"
+          [attr.readonly]="readonly() ? true : null"
+          [attr.maxlength]="maxLength()"
+          [placeholder]="isLabelFloating ? placeholder() : ''"
+          [attr.aria-label]="label()"
+          [attr.aria-invalid]="hasError() ? 'true' : null"
+          [attr.aria-describedby]="(showHelperText() || hasError()) ? inputId + '-helper' : null"
+          (input)="onInput($event)"
+          (focus)="onFocus()"
+          (blur)="onBlur()"
+          (mouseenter)="onMouseEnter()"
+          (mouseleave)="onMouseLeave()"
+        />
+
+        @if (showSuffix()) {
+          <span class="sufijo" aria-hidden="true">{{ suffix() }}</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── Ayuda frame ─────────────── -->
+  @if (showHelperText() || hasError() || showCounter()) {
+    <div class="ayuda" [class.ayuda--error]="hasError()">
+      @if (showHelperText() || hasError()) {
+        <span
+          class="mensaje"
+          [id]="inputId + '-helper'"
+          role="status"
+          [attr.aria-live]="hasError() ? 'assertive' : 'polite'"
+        >
+          {{ hasError() ? errorMessage() : helperText() }}
+        </span>
+      }
+
+      @if (showCounter()) {
+        <span class="contador" aria-hidden="true">{{ counterText }}</span>
+      }
+    </div>
+  }
+</div>
